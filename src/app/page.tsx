@@ -6,6 +6,7 @@ import ProjectList from "@/components/ProjectList";
 import { portfolioData } from "@/data/portfolio";
 import type { AboutParagraph } from "@/types/portfolio";
 import Image from "next/image";
+import Link from "next/link";
 
 const sectionHeadingClass =
   "relative mb-6 text-2xl font-semibold tracking-tight text-[var(--foreground)] after:mt-2.5 after:block after:h-0.5 after:w-10 after:bg-[var(--accent)] after:content-['']";
@@ -281,6 +282,12 @@ export default function Home() {
                 {r.label}
               </a>
             ))}
+            <Link
+              href="/lean"
+              className="no-underline rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-6 py-3 text-center font-mono text-base font-medium text-[var(--foreground)] shadow-sm transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[var(--accent)]"
+            >
+              ⊢ Resume.lean
+            </Link>
           </div>
         </section>
       </div>

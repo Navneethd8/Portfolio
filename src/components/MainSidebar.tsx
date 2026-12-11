@@ -28,10 +28,12 @@ const socialLinks = [
 const MainSidebar: React.FC = () => {
     const pathname = usePathname();
     const isNotesPage = pathname.startsWith('/notes');
+    const isLeanPage = pathname.startsWith('/lean');
+    const isSubpage = isNotesPage || isLeanPage;
     const [activeSection, setActiveSection] = useState('about');
 
     useEffect(() => {
-        if (isNotesPage) return () => {};
+        if (isSubpage) return () => {};
 
         const sections = navLinks
             .map((link) => document.getElementById(link.href.split('#')[1]))
@@ -53,7 +55,7 @@ const MainSidebar: React.FC = () => {
             sections.forEach((section) => observer.unobserve(section));
             observer.disconnect();
         };
-    }, [isNotesPage]);
+    }, [isSubpage]);
 
     return (
         <div className="flex h-full min-h-0 min-w-0 w-full flex-col">
@@ -73,7 +75,7 @@ const MainSidebar: React.FC = () => {
                     aria-label="Primary navigation"
                     className="flex shrink-0 flex-col gap-4 text-center sm:gap-5 lg:flex-1 lg:gap-1 lg:text-left"
                 >
-                    {isNotesPage && (
+                    {isSubpage && (
                         <Link
                             href="/"
                             className="rounded-sm border-l-2 border-transparent px-3 py-2 text-lg text-[var(--sidebar-link)] transition-colors hover:bg-[var(--sidebar-hover)] hover:text-[var(--sidebar-text)] sm:px-4 sm:text-xl lg:py-1.5 lg:text-[1.05rem]"
@@ -82,7 +84,7 @@ const MainSidebar: React.FC = () => {
                         </Link>
                     )}
 
-                    {!isNotesPage && navLinks.map((link) => {
+                    {!isSubpage && navLinks.map((link) => {
                         const sectionId = link.href.split('#')[1];
                         const isActive = activeSection === sectionId;
 
@@ -110,6 +112,16 @@ const MainSidebar: React.FC = () => {
                             }`}
                     >
                         Notes
+                    </Link>
+
+                    <Link
+                        href="/lean"
+                        className={`rounded-sm border-l-2 px-3 py-2 text-lg transition-[color,background-color,border-color] sm:px-4 sm:text-xl lg:py-1.5 lg:text-[1.05rem] ${isLeanPage
+                            ? 'border-[var(--accent)] bg-[var(--sidebar-active)] font-medium text-[var(--sidebar-text)]'
+                            : 'border-transparent text-[var(--sidebar-link)] hover:bg-[var(--sidebar-hover)] hover:text-[var(--sidebar-text)]'
+                            }`}
+                    >
+                        Resume.lean
                     </Link>
                 </nav>
 
